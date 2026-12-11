@@ -4,8 +4,9 @@
 
 ## Структура
 
-- `index.html` — страницы и содержимое.
-- `styles.css` — оформление Dark PRIME.
+- `index.html` — главная страница и каталог продуктов.
+- `products/` — отдельные страницы PrimeChat, PrimeX, NAVI, P-AFK, PrimeAPI и PrimeMenu.
+- `styles.css` — оформление Dark PRIME и компонентов каталога.
 - `script.js` — мобильная навигация и год в подвале.
 
 ## Локальный просмотр
