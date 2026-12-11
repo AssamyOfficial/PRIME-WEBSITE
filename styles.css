@@ -8,10 +8,8 @@ body{min-height:100vh}
 .brand-name{font-size:24px;line-height:1;font-weight:800;letter-spacing:-1.15px;color:#f5f8ff}
 .brand-name span{color:#69baff}
 .main-nav{display:flex;align-items:center;justify-self:center}
-.nav-link{position:relative;padding:10px 2px;color:#c5d2e4;background:none;border:0;font:600 14px/1 Inter,Arial,sans-serif;cursor:pointer;transition:color .18s ease}
-.nav-link:hover{color:#79c5ff}
-.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:#69baff;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
-.nav-link:hover::after{transform:scaleX(1)}
+.nav-link{position:relative;min-height:42px;padding:0 25px;color:#dceaff;background:linear-gradient(180deg,rgba(23,39,60,.72),rgba(13,23,37,.72));border:1px solid rgba(105,186,255,.32);border-radius:11px;font:600 14px/1 Inter,Arial,sans-serif;letter-spacing:.1px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 4px 16px rgba(0,0,0,.14);transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.nav-link:hover{color:#fff;background:linear-gradient(180deg,rgba(34,61,91,.88),rgba(17,34,54,.9));border-color:rgba(105,186,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 20px rgba(74,157,235,.14);transform:translateY(-1px)}
 .account-actions{display:flex;align-items:center;justify-self:end;gap:12px}
 .button{min-height:42px;padding:0 19px;border-radius:9px;font:600 14px/1 Inter,Arial,sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
 .button:hover{transform:translateY(-1px)}
@@ -20,4 +18,4 @@ body{min-height:100vh}
 .button-register{color:#06111e;background:linear-gradient(135deg,#83d4ff,#4b9eff);border:1px solid #78c8ff;box-shadow:0 4px 18px rgba(61,151,255,.18)}
 .button-register:hover{background:linear-gradient(135deg,#a0e0ff,#65adff)}
 main{min-height:calc(100vh - 89px)}
-@media(max-width:480px){.site-header{height:76px;padding:0 12px}.brand-name{font-size:20px}.nav-link{font-size:12px}.account-actions{gap:6px}.button{min-height:36px;padding:0 9px;font-size:11px;border-radius:8px}}
+@media(max-width:480px){.site-header{height:76px;padding:0 12px}.brand-name{font-size:20px}.nav-link{min-height:36px;padding:0 14px;font-size:12px}.account-actions{gap:6px}.button{min-height:36px;padding:0 9px;font-size:11px;border-radius:8px}}
