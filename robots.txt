@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prime-website-99l.pages.dev/sitemap.xml
