@@ -31,8 +31,10 @@
     <nav class="account-actions" aria-label="Аккаунт">
       <button class="button button-login" type="button">Войти</button>
       <button class="button button-register" type="button">Регистрация</button>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему" title="Включить светлую тему">
-        <span aria-hidden="true">☀</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема" title="Переключить тему">
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-thumb" aria-hidden="true"></span>
       </button>
     </nav>
   </header>
@@ -48,26 +50,29 @@
 
   <script>
     const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-    function updateThemeButton() {
-      const isDark = document.documentElement.dataset.theme !== 'light';
-      const label = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
-      themeToggle.setAttribute('aria-label', label);
-      themeToggle.setAttribute('title', label);
-      themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#080b12' : '#f4f7fb');
+    function applyTheme(theme, save = true) {
+      const isLight = theme === 'light';
+      root.dataset.theme = isLight ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-checked', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Светлая тема' : 'Тёмная тема');
+      themeColor.setAttribute('content', isLight ? '#f4f7fb' : '#080b12');
+
+      if (save) {
+        try {
+          localStorage.setItem('primedev-theme', isLight ? 'light' : 'dark');
+        } catch (_) {}
+      }
     }
 
     themeToggle.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = nextTheme;
-      try {
-        localStorage.setItem('primedev-theme', nextTheme);
-      } catch (_) {}
-      updateThemeButton();
+      const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(nextTheme);
     });
 
-    updateThemeButton();
+    applyTheme(root.dataset.theme, false);
   </script>
 </body>
 </html>
