@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,16 @@
   <meta name="description" content="PrimeDev — независимая студия разработки. Новости, проекты и обновления.">
   <title>PrimeDev</title>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('primedev-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +31,9 @@
     <nav class="account-actions" aria-label="Аккаунт">
       <button class="button button-login" type="button">Войти</button>
       <button class="button button-register" type="button">Регистрация</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему" title="Включить светлую тему">
+        <span aria-hidden="true">☀</span>
+      </button>
     </nav>
   </header>
 
@@ -32,5 +45,29 @@
       <div class="news-placeholder" aria-hidden="true"></div>
     </section>
   </main>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+
+    function updateThemeButton() {
+      const isDark = document.documentElement.dataset.theme !== 'light';
+      const label = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+      themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#080b12' : '#f4f7fb');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem('primedev-theme', nextTheme);
+      } catch (_) {}
+      updateThemeButton();
+    });
+
+    updateThemeButton();
+  </script>
 </body>
 </html>
